@@ -2,20 +2,22 @@ import { useEffect, useState } from 'react';
 import { fetchSurahList, type TranslationId } from './api';
 import BookmarksPanel from './components/BookmarksPanel';
 import DhikrPanel from './components/DhikrPanel';
+import ExtrasPanel from './components/ExtrasPanel';
 import FeaturedKursi from './components/FeaturedKursi';
-import { BookIcon, BookmarkIcon, MoonIcon, SearchIcon } from './components/Icons';
+import { BookIcon, BookmarkIcon, GridIcon, MoonIcon, SearchIcon } from './components/Icons';
 import SearchPanel from './components/SearchPanel';
 import SurahList from './components/SurahList';
 import SurahReader from './components/SurahReader';
 import { loadSettings, saveSettings, type Settings, type TextSize } from './storage';
 import type { SurahInfo } from './types';
 
-type Tab = 'surahs' | 'search' | 'dhikr' | 'bookmarks';
+type Tab = 'surahs' | 'search' | 'dhikr' | 'extras' | 'bookmarks';
 
 const TITLES: Record<Tab, string> = {
   surahs: 'Quran',
   search: 'Search',
   dhikr: 'Dhikr',
+  extras: "Extra's",
   bookmarks: 'Saved',
 };
 
@@ -55,14 +57,17 @@ export default function App() {
   const info = openSurah && surahs ? surahs.find((s) => s.number === openSurah) : undefined;
   const lastName = surahs?.find((s) => s.number === settings.lastSurah)?.englishName;
 
+  // Floating pill menu: icon-only tabs; the active tab expands to show its label.
   const tabButton = (t: Tab, label: string, icon: React.ReactNode) => (
     <button
       className={tab === t ? 'active' : ''}
       onClick={() => setTab(t)}
+      aria-label={label}
+      title={label}
       aria-current={tab === t ? 'page' : undefined}
     >
       {icon}
-      <span>{label}</span>
+      <span className="tab-label">{label}</span>
     </button>
   );
 
@@ -107,6 +112,14 @@ export default function App() {
               <SearchPanel translation={settings.translation} surahs={surahs} onOpen={(s, a) => { setTab('surahs'); open(s, a); }} />
             )}
             {tab === 'dhikr' && <DhikrPanel translation={settings.translation} />}
+            {tab === 'extras' && (
+              <ExtrasPanel
+                prayerLocation={settings.prayerLocation}
+                onPrayerLocationChange={(loc) => update({ prayerLocation: loc })}
+                prayerMethod={settings.prayerMethod}
+                onPrayerMethodChange={(m) => update({ prayerMethod: m })}
+              />
+            )}
             {tab === 'bookmarks' && (
               <BookmarksPanel
                 bookmarks={settings.bookmarks}
@@ -124,10 +137,18 @@ export default function App() {
           {tabButton('surahs', 'Quran', <BookIcon />)}
           {tabButton('search', 'Search', <SearchIcon />)}
           {tabButton('dhikr', 'Dhikr', <MoonIcon />)}
+          {tabButton('extras', "Extra's", <GridIcon />)}
           {tabButton(
             'bookmarks',
-            settings.bookmarks.length ? `Saved · ${settings.bookmarks.length}` : 'Saved',
-            <BookmarkIcon />
+            'Saved',
+            <span className="tab-icon">
+              <BookmarkIcon />
+              {settings.bookmarks.length > 0 && (
+                <span className="tab-badge" aria-label={`${settings.bookmarks.length} saved`}>
+                  {settings.bookmarks.length}
+                </span>
+              )}
+            </span>
           )}
         </nav>
       )}

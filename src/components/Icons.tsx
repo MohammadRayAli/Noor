@@ -59,3 +59,13 @@ export const PlayIcon = ({ size = 18, className }: IconProps) => (
     <path d="M7 4.5v15l13-7.5z" />
   </svg>
 );
+
+/** Four rounded squares — "more / extras". */
+export const GridIcon = ({ size = 24, className }: IconProps) => (
+  <svg {...base(size)} className={className}>
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.8" />
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" />
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" />
+  </svg>
+);
