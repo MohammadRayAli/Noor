@@ -11,5 +11,4 @@ export default defineConfig({
     allowedHosts: true, // allow the sandbox preview host
   },
   build: { outDir: 'dist' },
-  test: { environment: 'node' },
 });
