@@ -1,3 +1,4 @@
+import { apiDateString, parsePrayerTime, type PrayerTimeEntry } from './namaz';
 import type { Ayah, SearchableAyah, SurahInfo } from './types';
 
 // Public Quran API (alquran.cloud). Text is fetched at runtime, not bundled.
@@ -75,4 +76,41 @@ export async function fetchSearchIndex(translation: TranslationId): Promise<Sear
     transliteration: t.text,
     translation: transList[i].text,
   }));
+}
+
+/** Prayer-times API (Aladhan). Free, no key; times are computed for the given coordinates. */
+const PRAYER_API_BASE = 'https://api.aladhan.com/v1';
+
+export interface PrayerDay {
+  /** DISPLAY_PRAYER_KEYS present in the response, as local Dates for `day`. */
+  entries: PrayerTimeEntry[];
+  /** Hijri date string from the API, when available (e.g. "12 Rajab 1447"). */
+  hijri: string | null;
+}
+
+/** Fetch one day's prayer times (Fajr…Isha) for coordinates + calculation method. */
+export async function fetchPrayerTimes(
+  latitude: number,
+  longitude: number,
+  day: Date,
+  method: number
+): Promise<PrayerDay> {
+  const path =
+    `/timings/${apiDateString(day)}` +
+    `?latitude=${latitude}&longitude=${longitude}&method=${method}`;
+  const res = await fetch(PRAYER_API_BASE + path);
+  if (!res.ok) throw new Error(`Network error (${res.status}). Check your connection and try again.`);
+  const json = await res.json();
+  if (json.code !== 200) throw new Error(json.status || 'The prayer-times API returned an error.');
+
+  const timings: Record<string, string> = json.data?.timings ?? {};
+  const entries: PrayerTimeEntry[] = [];
+  for (const [key, value] of Object.entries(timings)) {
+    if (typeof value !== 'string') continue;
+    const time = parsePrayerTime(value, day);
+    if (time) entries.push({ name: key, key, time });
+  }
+  const h = json.data?.date?.hijri;
+  const hijri = h ? `${h.day} ${h.month?.en ?? ''} ${h.year}`.replace(/\s+/g, ' ').trim() : null;
+  return { entries, hijri };
 }

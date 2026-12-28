@@ -1,13 +1,23 @@
 import type { TranslationId } from './api';
 import { TRANSLATIONS } from './api';
+import { DEFAULT_PRAYER_METHOD } from './namaz';
 
 export type TextSize = 'small' | 'medium' | 'large';
+
+export interface PrayerLocation {
+  lat: number;
+  lng: number;
+}
 
 export interface Settings {
   translation: TranslationId;
   textSize: TextSize;
   lastSurah: number;
   bookmarks: string[]; // "surah:ayah"
+  /** Cached coordinates for prayer times, after the user allows location. */
+  prayerLocation: PrayerLocation | null;
+  /** Aladhan calculation method id (see namaz.ts PRAYER_METHODS). */
+  prayerMethod: number;
 }
 
 const KEY = 'quran-reader:v1';
@@ -17,7 +27,22 @@ const defaults: Settings = {
   textSize: 'medium',
   lastSurah: 1,
   bookmarks: [],
+  prayerLocation: null,
+  prayerMethod: DEFAULT_PRAYER_METHOD,
 };
+
+function validLocation(value: unknown): PrayerLocation | null {
+  if (!value || typeof value !== 'object') return null;
+  const { lat, lng } = value as Partial<PrayerLocation>;
+  if (
+    typeof lat !== 'number' || typeof lng !== 'number' ||
+    !Number.isFinite(lat) || !Number.isFinite(lng) ||
+    lat < -90 || lat > 90 || lng < -180 || lng > 180
+  ) {
+    return null;
+  }
+  return { lat, lng };
+}
 
 export function loadSettings(): Settings {
   try {
@@ -30,6 +55,11 @@ export function loadSettings(): Settings {
       textSize: parsed.textSize ?? defaults.textSize,
       lastSurah: Number(parsed.lastSurah) || defaults.lastSurah,
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((b) => typeof b === 'string') : [],
+      prayerLocation: validLocation(parsed.prayerLocation),
+      prayerMethod:
+        typeof parsed.prayerMethod === 'number' && Number.isInteger(parsed.prayerMethod) && parsed.prayerMethod >= 0 && parsed.prayerMethod <= 20
+          ? parsed.prayerMethod
+          : defaults.prayerMethod,
     };
   } catch {
     return { ...defaults };

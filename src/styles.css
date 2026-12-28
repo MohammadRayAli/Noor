@@ -210,6 +210,52 @@ button.ghost { background: transparent; color: var(--accent); font-weight: 600; 
 .quran-ayah { border-top: 0.5px solid var(--sep); margin-top: 12px; padding-top: 10px; }
 .quran-ayah .arabic { font-size: 26px; }
 
-@media (min-width: 720px) {
-  .tabs { border-radius: 16px 16px 0 0; }
+/* Extra's / Namaz */
+.extras-intro { margin: 0 0 6px; }
+.namaz .section-title { font-size: 22px; font-weight: 700; margin: 26px 0 10px; }
+.prayer-error { display: grid; gap: 4px; justify-items: start; margin-bottom: 6px; }
+.prayer-error .error { margin: 0; }
+.prayer-next {
+  border-radius: 16px; padding: 18px; margin: 6px 0 16px; color: #fff;
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(201, 162, 74, 0.55) 0%, transparent 55%),
+    linear-gradient(150deg, var(--art-from) 0%, var(--art-mid) 60%, #123f38 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+.prayer-next-label {
+  font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85;
+}
+.prayer-next-name { font-size: 32px; font-weight: 700; letter-spacing: -0.01em; margin-top: 2px; }
+.prayer-next-time { font-size: 19px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.prayer-countdown { font-weight: 700; font-variant-numeric: tabular-nums; }
+.prayer-hijri { font-size: 14px; opacity: 0.9; margin-top: 6px; }
+.prayer-list {
+  list-style: none; margin: 0 0 6px; padding: 0;
+  background: var(--surface); border-radius: 12px; overflow: hidden;
+}
+.prayer-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 16px; font-size: 16px;
+}
+.prayer-list li + li { border-top: 0.5px solid var(--sep); }
+.prayer-list li.next { background: var(--accent-soft); font-weight: 700; }
+.prayer-list li.past { color: var(--muted); }
+.prayer-list li.past .prayer-time { color: var(--muted); }
+.prayer-time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.prayer-list li.next .prayer-time { color: var(--accent); }
+.prayer-sunrise-note { font-size: 12px; font-weight: 400; }
+.prayer-method { margin-top: 14px; }
+.prayer-guide-card { margin: 10px 0; }
+.rakah-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.rakah-chip {
+  font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted);
+}
+.rakah-chip.kind-fard { background: var(--accent-soft); color: var(--accent); }
+.prayer-note { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.prayer-steps-title { font-size: 20px; font-weight: 700; margin: 24px 0 8px; }
+.prayer-steps {
+  margin: 0; padding: 14px 16px 14px 38px; background: var(--surface);
+  border-radius: 12px; line-height: 1.55; font-size: 15px;
+}
+.prayer-steps li + li { margin-top: 10px; }
