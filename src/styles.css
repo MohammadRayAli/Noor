@@ -179,21 +179,41 @@ button.ghost { background: transparent; color: var(--accent); font-weight: 600; 
 .bookmark-row .hit { flex: 1; }
 .bookmark-row .ghost { color: var(--danger); font-size: 15px; }
 
-/* Bottom tab bar */
+/* Floating pill menu: dark glass capsule floating above the bottom edge.
+   Icon-only tabs; the active tab is a light pill segment showing its label. */
 .tabs {
-  position: fixed; bottom: 0; left: 0; right: 0; margin: 0 auto; max-width: 720px;
-  display: flex; justify-content: space-around; align-items: stretch;
-  background: var(--bar); backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  border-top: 0.5px solid var(--sep); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: min(560px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(18, 18, 20, 0.88);
+  backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px; padding: 6px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
   z-index: 5;
 }
 .tabs button {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-  background: transparent; border-radius: 10px; padding: 4px 2px; color: var(--muted); font-size: 10px; font-weight: 500;
+  flex: 1 1 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 10px 12px;
+  background: transparent; color: #a1a1aa; border-radius: 999px;
+  transition: background 0.18s, color 0.18s, flex 0.18s;
 }
-.tabs button span { white-space: nowrap; }
-.tabs button.active { color: var(--accent); }
-.tabs button:active { transform: none; opacity: 0.7; }
+.tabs button .tab-label {
+  display: none; white-space: nowrap; font-size: 13px; font-weight: 600; color: #fff;
+}
+.tabs button.active { flex: 1.5 1 0; background: rgba(255, 255, 255, 0.18); color: #fff; }
+.tabs button.active .tab-label { display: inline; }
+.tabs button:active { transform: none; opacity: 0.75; }
+.tab-icon { position: relative; display: inline-grid; place-items: center; }
+.tab-badge {
+  position: absolute; top: -5px; right: -11px;
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  display: grid; place-items: center;
+  background: var(--danger); color: #fff;
+  font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+}
 
 /* Dhikr */
 .dhikr .section-title { font-size: 22px; font-weight: 700; margin: 26px 0 4px; }
