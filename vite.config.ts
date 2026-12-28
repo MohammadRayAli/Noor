@@ -2,8 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // base './' lets the built app load from file:// (Electron) and from Capacitor's WebView.
+// On Vercel (process.env.VERCEL is set during its builds) serve assets from the site root instead.
 export default defineConfig({
-  base: './',
+  base: process.env.VERCEL ? '/' : './',
   plugins: [react()],
   server: {
     host: '0.0.0.0',

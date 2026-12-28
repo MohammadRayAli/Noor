@@ -31,6 +31,26 @@ npm run dev
 
 Open the address it prints (usually http://localhost:5173).
 
+## Live website (Vercel)
+
+Production: **https://noor-mohammad-rayyan-ali.vercel.app**
+
+The Vercel project `noor` is linked to this GitHub repository, with `main` as the
+production branch. The settings live in [`vercel.json`](vercel.json)
+(framework `vite`, build `npm run build`, output `dist`), which matches the
+project settings in the Vercel dashboard — so no dashboard configuration is
+needed.
+
+- Every push to `main` deploys to production automatically.
+- Every pull request / branch push gets its own preview deployment URL.
+
+To deploy manually from your terminal instead:
+
+```bash
+npx vercel          # preview deployment
+npx vercel --prod   # production deployment
+```
+
 ## Run as a desktop app
 
 ```bash

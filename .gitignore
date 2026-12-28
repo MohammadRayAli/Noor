@@ -1,6 +1,7 @@
 node_modules/
 dist/
 release/
+.vercel/
 .DS_Store
 *.log
 # Capacitor native projects: keep android/ and ios/ in git if you customize them
