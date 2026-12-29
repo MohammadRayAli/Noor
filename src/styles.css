@@ -289,3 +289,28 @@ button.ghost { background: transparent; color: var(--accent); font-weight: 600; 
 .stage-note { margin: 10px 0 0; }
 .stage-fatiha-ayah { border-top: 0.5px solid var(--sep); margin-top: 10px; padding-top: 6px; }
 .stage-fatiha-ayah .arabic { margin-bottom: 6px; }
+
+/* Bookmarks (Saved tab, search toggles, surah badges) */
+.surah-bookmark-count {
+  margin-left: 8px; font-size: 12px; font-weight: 700; vertical-align: 2px;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.hit-list li.bookmark-row { margin-left: 0; }
+.bookmark-group-title { font-size: 19px; font-weight: 700; margin: 22px 0 2px; }
+.saved-card { margin: 10px 0; }
+.saved-open {
+  background: none; padding: 4px 2px; text-align: left; border-radius: 8px;
+  font-size: 15px; font-weight: 600; color: var(--accent); flex: 1;
+}
+.saved .bookmark { flex-shrink: 0; }
+.bookmark-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 8px;
+}
+.button-like {
+  font: inherit; color: var(--text); background: var(--surface-2); border: none;
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; display: inline-flex;
+  align-items: center; transition: opacity 0.15s, transform 0.1s;
+}
+.button-like:active { transform: scale(0.98); }
+.danger-ghost { background: transparent; color: var(--danger); font-weight: 600; }

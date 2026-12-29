@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
+import { countBySurah } from '../bookmarks';
 import type { SurahInfo } from '../types';
 
 interface Props {
   surahs: SurahInfo[] | null;
   error: string | null;
+  bookmarks?: string[];
   onOpen: (surah: number) => void;
 }
 
-export default function SurahList({ surahs, error, onOpen }: Props) {
+export default function SurahList({ surahs, error, bookmarks = [], onOpen }: Props) {
+  const bookmarkCounts = useMemo(() => countBySurah(bookmarks), [bookmarks]);
   const [filter, setFilter] = useState('');
 
   const visible = useMemo(() => {
@@ -41,7 +44,14 @@ export default function SurahList({ surahs, error, onOpen }: Props) {
             <button className="surah-row" onClick={() => onOpen(s.number)}>
               <span className="num">{s.number}</span>
               <span className="names">
-                <span className="en">{s.englishName}</span>
+                <span className="en">
+                  {s.englishName}
+                  {bookmarkCounts[s.number] > 0 && (
+                    <span className="surah-bookmark-count" aria-label={`${bookmarkCounts[s.number]} bookmark(s) in this surah`}>
+                      ★ {bookmarkCounts[s.number]}
+                    </span>
+                  )}
+                </span>
                 <span className="meaning">
                   {s.englishNameTranslation} · {s.revelationType} · {s.numberOfAyahs} ayahs
                 </span>

@@ -1,6 +1,6 @@
 {
   "name": "quran-reader",
-  "version": "0.1.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Quran reader with Arabic, transliteration, and plain modern English translation. Runs on web, desktop (Electron), and mobile (Capacitor).",
   "license": "MIT",
