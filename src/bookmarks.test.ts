@@ -5,8 +5,10 @@ import {
   filterBookmarks,
   groupBookmarks,
   mergeBookmarks,
+  isReadingBookmarkAt,
   parseBookmarkKey,
   parseImportedBookmarks,
+  parseReadingBookmark,
   sortBookmarks,
 } from './bookmarks';
 
@@ -65,5 +67,23 @@ describe('export / import round trip', () => {
     expect(() => parseImportedBookmarks('not json')).toThrow(/not valid JSON/);
     expect(() => parseImportedBookmarks('{"x":1}')).toThrow(/bookmarks backup/);
     expect(() => parseImportedBookmarks('["junk"]')).toThrow(/No valid bookmarks/);
+  });
+});
+
+describe('reading bookmark (where the user left off)', () => {
+  it('accepts a valid reference', () => {
+    expect(parseReadingBookmark({ surah: 2, ayah: 255 })).toEqual({ surah: 2, ayah: 255 });
+  });
+  it('rejects missing / malformed / out-of-range values', () => {
+    for (const bad of [null, undefined, '2:255', {}, { surah: 0, ayah: 1 }, { surah: 115, ayah: 1 }, { surah: 1, ayah: 0 }, { surah: 1.5, ayah: 1 }, { surah: '2', ayah: 1 }]) {
+      expect(parseReadingBookmark(bad)).toBeNull();
+    }
+  });
+  it('matches exactly one surah/ayah', () => {
+    const b = { surah: 36, ayah: 1 };
+    expect(isReadingBookmarkAt(b, 36, 1)).toBe(true);
+    expect(isReadingBookmarkAt(b, 36, 2)).toBe(false);
+    expect(isReadingBookmarkAt(null, 36, 1)).toBe(false);
+    expect(isReadingBookmarkAt(undefined, 36, 1)).toBe(false);
   });
 });

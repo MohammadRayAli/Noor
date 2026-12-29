@@ -1,6 +1,32 @@
 // Bookmark helpers: keys are "surah:ayah" strings (the storage format used
 // since 1.x). These pure utilities validate, sort, group, count, filter,
-// and export/import bookmark lists.
+// and export/import bookmark lists. The reading bookmark (where the user
+// left off) is a single validated {surah, ayah} reference.
+
+import type { ReadingBookmark } from './types';
+
+/** Validate an unknown value as a reading bookmark; null when invalid. */
+export function parseReadingBookmark(value: unknown): ReadingBookmark | null {
+  if (!value || typeof value !== 'object') return null;
+  const { surah, ayah } = value as Partial<ReadingBookmark>;
+  if (
+    typeof surah !== 'number' || typeof ayah !== 'number' ||
+    !Number.isInteger(surah) || !Number.isInteger(ayah) ||
+    surah < 1 || surah > 114 || ayah < 1
+  ) {
+    return null;
+  }
+  return { surah, ayah };
+}
+
+/** True when a reading bookmark points at the given surah/ayah. */
+export function isReadingBookmarkAt(
+  bookmark: ReadingBookmark | null | undefined,
+  surah: number,
+  ayah: number
+): boolean {
+  return bookmark?.surah === surah && bookmark.ayah === ayah;
+}
 
 export interface BookmarkRef {
   surah: number;

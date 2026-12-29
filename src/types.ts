@@ -15,6 +15,12 @@ export interface Ayah {
   translation: string;
 }
 
+/** The reader's saved place: where to resume ("Continue — Surah …, Ayah …"). */
+export interface ReadingBookmark {
+  surah: number;
+  ayah: number;
+}
+
 export interface SearchableAyah {
   surah: number;
   ayah: number;
