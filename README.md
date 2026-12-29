@@ -6,7 +6,7 @@ Read the Quran with three lines for every ayah:
 2. **Transliteration** (Latin letters, so you can read the Arabic sounds)
 3. **English translation** (Talal Itani's *Clear Qur'an* by default, written in plain modern English; Saheeh International also available)
 
-Features: browse all 114 surahs, search English and transliteration text across the whole Quran, save ("bookmark") ayahs, resume where you stopped, and adjust text size. The **Extra's** tab has a **Namaz** section with today's prayer times for your location (next prayer highlighted, with a countdown), a rak'ah guide for each prayer, and a "Namaz in stages" walkthrough — every stage in Arabic, transliteration, and English translation, like the reader.
+Features: browse all 114 surahs, search English and transliteration text across the whole Quran, bookmark ayahs from the reader or search results and revisit them in the Saved tab (grouped by surah with the ayah text, filterable, exportable/importable as a backup file), resume where you stopped, and adjust text size. The **Extra's** tab has a **Namaz** section with today's prayer times for your location (next prayer highlighted, with a countdown), a rak'ah guide for each prayer, and a "Namaz in stages" walkthrough — every stage in Arabic, transliteration, and English translation, like the reader.
 
 Runs as a **web app**, a **desktop app** (Windows, macOS, Linux via Electron), and a **mobile app** (Android and iOS via Capacitor). All three share one codebase.
 

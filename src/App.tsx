@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchSurahList, type TranslationId } from './api';
+import { mergeBookmarks } from './bookmarks';
 import BookmarksPanel from './components/BookmarksPanel';
 import DhikrPanel from './components/DhikrPanel';
 import ExtrasPanel from './components/ExtrasPanel';
@@ -105,11 +106,11 @@ export default function App() {
                     <span className="resume-name">{lastName ?? `Surah ${settings.lastSurah}`}</span>
                   </button>
                 )}
-                <SurahList surahs={surahs} error={surahError} onOpen={(n) => open(n)} />
+                <SurahList surahs={surahs} error={surahError} bookmarks={settings.bookmarks} onOpen={(n) => open(n)} />
               </>
             )}
             {tab === 'search' && (
-              <SearchPanel translation={settings.translation} surahs={surahs} onOpen={(s, a) => { setTab('surahs'); open(s, a); }} />
+              <SearchPanel translation={settings.translation} surahs={surahs} bookmarks={settings.bookmarks} onToggleBookmark={toggleBookmark} onOpen={(s, a) => { setTab('surahs'); open(s, a); }} />
             )}
             {tab === 'dhikr' && <DhikrPanel translation={settings.translation} />}
             {tab === 'extras' && (
@@ -125,8 +126,11 @@ export default function App() {
               <BookmarksPanel
                 bookmarks={settings.bookmarks}
                 surahs={surahs}
+                translation={settings.translation}
                 onOpen={(s, a) => { setTab('surahs'); open(s, a); }}
                 onRemove={toggleBookmark}
+                onClear={() => update({ bookmarks: [] })}
+                onImport={(keys) => update({ bookmarks: mergeBookmarks(settings.bookmarks, keys) })}
               />
             )}
           </>
