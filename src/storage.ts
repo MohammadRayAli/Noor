@@ -1,6 +1,8 @@
 import type { TranslationId } from './api';
 import { TRANSLATIONS } from './api';
+import { parseReadingBookmark } from './bookmarks';
 import { DEFAULT_PRAYER_METHOD } from './namaz';
+import type { ReadingBookmark } from './types';
 
 export type TextSize = 'small' | 'medium' | 'large';
 
@@ -13,7 +15,9 @@ export interface Settings {
   translation: TranslationId;
   textSize: TextSize;
   lastSurah: number;
-  bookmarks: string[]; // "surah:ayah"
+  bookmarks: string[]; // "surah:ayah" saved ayahs (Saved tab)
+  /** Where the user left off — shown as the "Continue" banner. */
+  readingBookmark: ReadingBookmark | null;
   /** Cached coordinates for prayer times, after the user allows location. */
   prayerLocation: PrayerLocation | null;
   /** Aladhan calculation method id (see namaz.ts PRAYER_METHODS). */
@@ -27,6 +31,7 @@ const defaults: Settings = {
   textSize: 'medium',
   lastSurah: 1,
   bookmarks: [],
+  readingBookmark: null,
   prayerLocation: null,
   prayerMethod: DEFAULT_PRAYER_METHOD,
 };
@@ -55,6 +60,7 @@ export function loadSettings(): Settings {
       textSize: parsed.textSize ?? defaults.textSize,
       lastSurah: Number(parsed.lastSurah) || defaults.lastSurah,
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((b) => typeof b === 'string') : [],
+      readingBookmark: parseReadingBookmark(parsed.readingBookmark),
       prayerLocation: validLocation(parsed.prayerLocation),
       prayerMethod:
         typeof parsed.prayerMethod === 'number' && Number.isInteger(parsed.prayerMethod) && parsed.prayerMethod >= 0 && parsed.prayerMethod <= 20

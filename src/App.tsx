@@ -57,6 +57,10 @@ export default function App() {
 
   const info = openSurah && surahs ? surahs.find((s) => s.number === openSurah) : undefined;
   const lastName = surahs?.find((s) => s.number === settings.lastSurah)?.englishName;
+  const readingBookmark = settings.readingBookmark;
+  const bookmarkName = readingBookmark
+    ? surahs?.find((s) => s.number === readingBookmark.surah)?.englishName
+    : undefined;
 
   // Floating pill menu: icon-only tabs; the active tab expands to show its label.
   const tabButton = (t: Tab, label: string, icon: React.ReactNode) => (
@@ -82,6 +86,8 @@ export default function App() {
             textSize={settings.textSize}
             bookmarks={settings.bookmarks}
             onToggleBookmark={toggleBookmark}
+            readingBookmark={settings.readingBookmark}
+            onSetReadingBookmark={(ref) => update({ readingBookmark: ref })}
             onBack={() => setOpenSurah(null)}
             onNavigate={(n) => open(n)}
             canPrev={info.number > 1}
@@ -100,11 +106,33 @@ export default function App() {
                   onOpen={() => open(2, 255)}
                   onCount={() => setTab('dhikr')}
                 />
-                {settings.lastSurah > 1 && (
-                  <button className="resume" onClick={() => open(settings.lastSurah)}>
-                    <span className="resume-label">Continue reading</span>
-                    <span className="resume-name">{lastName ?? `Surah ${settings.lastSurah}`}</span>
-                  </button>
+                {readingBookmark ? (
+                  <div className="resume-row">
+                    <button
+                      className="resume"
+                      onClick={() => open(readingBookmark.surah, readingBookmark.ayah)}
+                      aria-label={`Continue at ${bookmarkName ?? `Surah ${readingBookmark.surah}`}, ayah ${readingBookmark.ayah}`}
+                    >
+                      <span className="resume-label">🔖 Continue where you left off</span>
+                      <span className="resume-name">
+                        {bookmarkName ?? `Surah ${readingBookmark.surah}`} · Ayah {readingBookmark.ayah}
+                      </span>
+                    </button>
+                    <button
+                      className="ghost resume-clear"
+                      onClick={() => update({ readingBookmark: null })}
+                      aria-label="Clear reading bookmark"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ) : (
+                  settings.lastSurah > 1 && (
+                    <button className="resume" onClick={() => open(settings.lastSurah)}>
+                      <span className="resume-label">Continue reading</span>
+                      <span className="resume-name">{lastName ?? `Surah ${settings.lastSurah}`}</span>
+                    </button>
+                  )
                 )}
                 <SurahList surahs={surahs} error={surahError} bookmarks={settings.bookmarks} onOpen={(n) => open(n)} />
               </>
