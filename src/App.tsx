@@ -114,6 +114,7 @@ export default function App() {
             {tab === 'dhikr' && <DhikrPanel translation={settings.translation} />}
             {tab === 'extras' && (
               <ExtrasPanel
+                translation={settings.translation}
                 prayerLocation={settings.prayerLocation}
                 onPrayerLocationChange={(loc) => update({ prayerLocation: loc })}
                 prayerMethod={settings.prayerMethod}

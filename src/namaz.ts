@@ -143,3 +143,122 @@ export function apiDateString(day: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${pad(day.getDate())}-${pad(day.getMonth() + 1)}-${day.getFullYear()}`;
 }
+
+/**
+ * A stage-by-stage walkthrough of one prayer, in the same three-line format
+ * as the reader: Arabic, transliteration, translation. The `fatiha` stage is
+ * fetched from the Quran API (Surah Al-Fatiha) so it follows the reader's
+ * chosen translation; the rest are short well-known phrases written here.
+ */
+export interface NamazStage {
+  title: string;
+  arabic?: string;
+  transliteration?: string;
+  translation?: string;
+  note?: string;
+  /** Render Surah Al-Fatiha (1:1-7) from the Quran API instead of static text. */
+  fatiha?: boolean;
+}
+
+export const NAMAZ_STAGES: NamazStage[] = [
+  {
+    title: 'Before you start',
+    note: 'Make wudu, face the qibla, and form the intention (niyyah) in your heart for the prayer you are about to pray. The intention does not need to be spoken aloud.',
+  },
+  {
+    title: 'Takbiratul Ihram — opening takbir',
+    arabic: 'ٱللَّهُ أَكْبَرُ',
+    transliteration: 'Allahu Akbar',
+    translation: 'Allah is the Greatest.',
+    note: 'Raise your hands, say this, then place your right hand over your left. From here, worldly talk and actions are left behind.',
+  },
+  {
+    title: 'Thana — opening supplication',
+    arabic: 'سُبْحَانَكَ ٱللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ ٱسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ',
+    transliteration: "Subhanaka Allahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghayruk.",
+    translation: 'Glory be to You, O Allah, and praise be to You. Blessed is Your name, exalted is Your majesty, and there is no god but You.',
+    note: 'Recited quietly. Wording varies slightly between schools — the essentials are glorifying Allah and affirming His oneness.',
+  },
+  {
+    title: 'Seeking refuge, then Al-Fatiha',
+    arabic: 'أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَانِ ٱلرَّجِيمِ',
+    transliteration: "A'udhu billahi minash-shaytanir-rajeem.",
+    translation: 'I seek refuge in Allah from the accursed Satan.',
+    note: 'Said quietly, then the Basmalah (below) and Surah Al-Fatiha — recited in every rak‘ah.',
+  },
+  {
+    title: 'Al-Fatiha',
+    fatiha: true,
+    note: 'The opening chapter of the Quran, recited in every rak‘ah.',
+  },
+  {
+    title: "After Al-Fatiha",
+    note: 'In the first two rak‘ahs of the obligatory prayers, a short surah or some verses (for example Surah Al-Ikhlas, 112) may be recited after Al-Fatiha. You can open it from the Quran tab.',
+  },
+  {
+    title: 'Ruku‘ — bowing',
+    arabic: 'سُبْحَانَ رَبِّيَ ٱلْعَظِيمِ',
+    transliteration: "Subhana Rabbiyal-'Azim.",
+    translation: 'Glory be to my Lord, the Most Great.',
+    note: 'Bow with a straight back, hands on knees, and repeat three times.',
+  },
+  {
+    title: 'Rising from ruku‘',
+    arabic: 'سَمِعَ ٱللَّهُ لِمَنْ حَمِدَهُ',
+    transliteration: "Sami'Allahu liman hamidah.",
+    translation: 'Allah hears the one who praises Him.',
+    note: 'Rise to standing, then say:',
+  },
+  {
+    title: 'Standing after ruku‘',
+    arabic: 'رَبَّنَا وَلَكَ ٱلْحَمْدُ',
+    transliteration: 'Rabbana wa lakal-hamd.',
+    translation: 'Our Lord, to You belongs all praise.',
+  },
+  {
+    title: 'Sujud — prostration',
+    arabic: 'سُبْحَانَ رَبِّيَ ٱلْأَعْلَىٰ',
+    transliteration: "Subhana Rabbiyal-A'la.",
+    translation: 'Glory be to my Lord, the Most High.',
+    note: 'Prostrate with forehead on the ground and repeat three times, twice (two sujuds per rak‘ah).',
+  },
+  {
+    title: 'Sitting between the two sujuds',
+    arabic: 'رَبِّ ٱغْفِرْ لِي',
+    transliteration: 'Rabbighfir li.',
+    translation: 'My Lord, forgive me.',
+    note: 'A short pause sitting briefly. This completes one rak‘ah — stand again for the next.',
+  },
+  {
+    title: 'Final sitting — Tashahhud',
+    arabic: 'ٱلتَّحِيَّاتُ لِلَّهِ وَٱلصَّلَوَاتُ وَٱلطَّيِّبَاتُ. ٱلسَّلَامُ عَلَيْكَ أَيُّهَا ٱلنَّبِيُّ وَرَحْمَةُ ٱللَّهِ وَبَرَكَاتُهُ. ٱلسَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ ٱللَّهِ ٱلصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا ٱللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+    transliteration: "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-salihin. Ashhadu an la ilaha illallah, wa ashhadu anna Muhammadan 'abduhu wa rasuluh.",
+    translation: "All greetings, prayers and pure words are for Allah. Peace be upon you, O Prophet, and Allah's mercy and blessings. Peace be upon us and upon Allah's righteous servants. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and Messenger.",
+    note: 'Recited in the sitting after the second rak‘ah, and again at the end of longer prayers.',
+  },
+  {
+    title: 'Durood Ibrahim',
+    arabic: 'ٱللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. ٱللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ',
+    transliteration: "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka hamidum majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka hamidum majid.",
+    translation: "O Allah, send blessings upon Muhammad and upon the family of Muhammad, as You sent blessings upon Ibrahim and upon the family of Ibrahim. You are Praiseworthy, Glorious. O Allah, bless Muhammad and upon the family of Muhammad, as You blessed Ibrahim and upon the family of Ibrahim. You are Praiseworthy, Glorious.",
+    note: 'Send blessings on the Prophet Muhammad ﷺ in the final sitting, after the Tashahhud.',
+  },
+  {
+    title: 'Du‘a before ending',
+    arabic: 'رَبَّنَا آتِنَا فِي ٱلدُّنْيَا حَسَنَةً وَفِي ٱلْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ',
+    transliteration: "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+    translation: 'Our Lord, give us good in this world and good in the Hereafter, and shield us from the punishment of the Fire. (Quran 2:201)',
+    note: 'Or make any sincere du‘a here, in your own words and language, before ending the prayer.',
+  },
+  {
+    title: 'Tasleem — ending the prayer',
+    arabic: 'ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّهِ',
+    transliteration: "As-salamu 'alaykum wa rahmatullah.",
+    translation: 'Peace be upon you and the mercy of Allah.',
+    note: 'Turn your head to the right, say it, then to the left and say it again — the prayer has ended.',
+  },
+  {
+    title: 'After the prayer',
+    note: 'Stay a moment for remembrance: the Dhikr tab has the after-prayer adhkar (SubhanAllah, Alhamdulillah, Allahu Akbar — 33 times each — and Ayatul Kursi).',
+  },
+];
