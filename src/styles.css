@@ -279,3 +279,13 @@ button.ghost { background: transparent; color: var(--accent); font-weight: 600; 
   border-radius: 12px; line-height: 1.55; font-size: 15px;
 }
 .prayer-steps li + li { margin-top: 10px; }
+
+/* Namaz in stages (three-line format, like the reader) */
+.namaz-stages .section-title { font-size: 22px; font-weight: 700; margin: 26px 0 4px; }
+.stage-card { margin: 10px 0; }
+.stage-card .ayah-top { justify-content: flex-start; align-items: center; gap: 10px; }
+.stage-title { margin-bottom: 0; font-size: 16px; }
+.stage-arabic { font-size: 25px; }
+.stage-note { margin: 10px 0 0; }
+.stage-fatiha-ayah { border-top: 0.5px solid var(--sep); margin-top: 10px; padding-top: 6px; }
+.stage-fatiha-ayah .arabic { margin-bottom: 6px; }

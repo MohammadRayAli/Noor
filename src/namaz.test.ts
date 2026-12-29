@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  NAMAZ_STAGES,
   apiDateString,
   formatCountdown,
   getNextPrayer,
@@ -55,5 +56,31 @@ describe('apiDateString', () => {
   it('formats DD-MM-YYYY with padding', () => {
     expect(apiDateString(new Date(2026, 0, 5))).toBe('05-01-2026');
     expect(apiDateString(new Date(2026, 11, 25))).toBe('25-12-2026');
+  });
+});
+
+describe('NAMAZ_STAGES', () => {
+  it('has a title for every stage', () => {
+    expect(NAMAZ_STAGES.length).toBeGreaterThan(10);
+    for (const s of NAMAZ_STAGES) expect(s.title.length).toBeGreaterThan(0);
+  });
+  it('gives Arabic + transliteration + translation together, or loads Al-Fatiha', () => {
+    for (const s of NAMAZ_STAGES) {
+      if (s.fatiha) continue;
+      if (s.arabic) {
+        expect(s.transliteration, s.title).toBeTruthy();
+        expect(s.translation, s.title).toBeTruthy();
+      }
+    }
+    expect(NAMAZ_STAGES.some((s) => s.fatiha)).toBe(true);
+  });
+  it('includes the essential stages in order', () => {
+    const titles = NAMAZ_STAGES.map((s) => s.title);
+    const idx = (frag: string) => titles.findIndex((t) => t.includes(frag));
+    expect(idx('Takbir')).toBeGreaterThanOrEqual(0);
+    expect(idx('Al-Fatiha')).toBeGreaterThan(idx('Takbir'));
+    expect(idx('Ruku')).toBeGreaterThan(idx('Al-Fatiha'));
+    expect(idx('Tashahhud')).toBeGreaterThan(idx('Ruku‘'));
+    expect(idx('Tasleem')).toBeGreaterThan(idx('Tashahhud'));
   });
 });
